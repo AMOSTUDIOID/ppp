@@ -548,141 +548,95 @@ document.getElementById('waBookingForm').addEventListener('submit', function (e)
   window.open(waUrl, '_blank');
 });
 
-// === DATA & FUNGSI GALLERY PORTOFOLIO (LENGKAP 119 FOTO) ===
-const galleryPhotos = [
-  // 1. LAMARAN (File: katalog2-1 s/d katalog2-10)
-  { src: "images/katalog2-1.jpeg", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (1)" },
-  { src: "images/katalog2-2.jpeg", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (2)" },
-  { src: "images/katalog2-3.jpeg", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (3)" },
-  { src: "images/katalog2-4.jpeg", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (4)" },
-  { src: "images/katalog2-5.jpeg", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (5)" },
-  { src: "images/katalog2-6.webp", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (6)" },
-  { src: "images/katalog2-7.webp", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (7)" },
-  { src: "images/katalog2-8.png", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (8)" },
-  { src: "images/katalog2-9.png", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (9)" },
-  { src: "images/katalog2-10.jpeg", category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio (10)" },
+// === GALLERY OTOMATIS DARI REPOSITORI GITHUB ===
+const portfolioGridEl = document.getElementById("portfolioGrid");
+const filterButtons = document.querySelectorAll(".filter-pill");
+let allGithubPhotos = [];
 
-  // 2. PREWEDDING INDOOR (File: prein-1 s/d prein-10)
-  { src: "images/prein-1.jpg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (1)" },
-  { src: "images/prein-2.jpg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (2)" },
-  { src: "images/prein-3.jpg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (3)" },
-  { src: "images/prein-4.jpeg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (4)" },
-  { src: "images/prein-5.jpeg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (5)" },
-  { src: "images/prein-6.jpeg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (6)" },
-  { src: "images/prein-7.jpeg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (7)" },
-  { src: "images/prein-8.jpeg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (8)" },
-  { src: "images/prein-9.jpeg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (9)" },
-  { src: "images/prein-10.jpeg", category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor (10)" },
+function detectCategory(fileName) {
+  const lower = fileName.toLowerCase();
+  if (lower.startsWith("katalog2-")) return { category: "lamaran", label: "Lamaran", title: "Lamaran — Amostudio" };
+  if (lower.startsWith("prein-")) return { category: "prein", label: "Prewedding Indoor", title: "Prewedding Indoor" };
+  if (lower.startsWith("preout-")) return { category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor" };
+  if (lower.startsWith("wisin-")) return { category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio" };
+  if (lower.startsWith("wisuda-")) return { category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session" };
+  if (lower.startsWith("couple-")) return { category: "couple", label: "Couple", title: "Couple Session" };
+  if (lower.startsWith("keluarga-")) return { category: "keluarga", label: "Keluarga", title: "Family Portrait" };
+  if (lower.startsWith("g-")) return { category: "grup", label: "Grup", title: "Group Studio Session" };
+  if (lower.startsWith("model-")) return { category: "model", label: "Model", title: "Model & Personal Shoot" };
+  if (lower.startsWith("maternity-")) return { category: "maternity", label: "Maternity", title: "Maternity Studio" };
+  if (lower.startsWith("ultah-")) return { category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio" };
+  if (lower.startsWith("dokumentasi-")) return { category: "dokumentasi", label: "Dokumentasi", title: "Dokumentasi Acara" };
+  return null;
+}
 
-  // 3. PREWEDDING OUTDOOR (File: preout-1 s/d preout-10)
-  { src: "images/preout-1.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (1)" },
-  { src: "images/preout-2.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (2)" },
-  { src: "images/preout-3.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (3)" },
-  { src: "images/preout-4.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (4)" },
-  { src: "images/preout-5.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (5)" },
-  { src: "images/preout-6.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (6)" },
-  { src: "images/preout-7.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (7)" },
-  { src: "images/preout-8.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (8)" },
-  { src: "images/preout-9.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (9)" },
-  { src: "images/preout-10.jpeg", category: "preout", label: "Prewedding Outdoor", title: "Prewedding Outdoor (10)" },
+function renderGallery(filterCategory = "all") {
+  if (!portfolioGridEl) return;
 
-  // 4. WISUDA INDOOR (File: wisin-1 s/d wisin-10)
-  { src: "images/wisin-1.jpeg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (1)" },
-  { src: "images/wisin-2.jpeg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (2)" },
-  { src: "images/wisin-3.jpeg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (3)" },
-  { src: "images/wisin-4.jpeg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (4)" },
-  { src: "images/wisin-5.jpeg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (5)" },
-  { src: "images/wisin-6.jpg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (6)" },
-  { src: "images/wisin-7.jpg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (7)" },
-  { src: "images/wisin-8.jpg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (8)" },
-  { src: "images/wisin-9.jpg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (9)" },
-  { src: "images/wisin-10.jpg", category: "wisin", label: "Wisuda Indoor", title: "Wisuda Indoor Studio (10)" },
+  const filtered = filterCategory === "all"
+    ? allGithubPhotos
+    : allGithubPhotos.filter((item) => item.category === filterCategory);
 
-  // 5. WISUDA OUTDOOR (File: wisuda-1 s/d wisuda-10)
-  { src: "images/wisuda-1.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (1)" },
-  { src: "images/wisuda-2.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (2)" },
-  { src: "images/wisuda-3.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (3)" },
-  { src: "images/wisuda-4.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (4)" },
-  { src: "images/wisuda-5.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (5)" },
-  { src: "images/wisuda-6.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (6)" },
-  { src: "images/wisuda-7.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (7)" },
-  { src: "images/wisuda-8.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (8)" },
-  { src: "images/wisuda-9.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (9)" },
-  { src: "images/wisuda-10.jpeg", category: "wisuda", label: "Wisuda Outdoor", title: "Wisuda Outdoor Session (10)" },
+  if (filtered.length === 0) {
+    portfolioGridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#a1a1aa;">Memuat foto atau belum ada foto di kategori ini...</p>`;
+    return;
+  }
 
-  // 6. COUPLE (File: couple-1 s/d couple-5)
-  { src: "images/couple-1.jpeg", category: "couple", label: "Couple", title: "Couple Session (1)" },
-  { src: "images/couple-2.jpg", category: "couple", label: "Couple", title: "Couple Session (2)" },
-  { src: "images/couple-3.jpg", category: "couple", label: "Couple", title: "Couple Session (3)" },
-  { src: "images/couple-4.jpg", category: "couple", label: "Couple", title: "Couple Session (4)" },
-  { src: "images/couple-5.jpeg", category: "couple", label: "Couple", title: "Couple Session (5)" },
+  portfolioGridEl.innerHTML = filtered
+    .map((item) => {
+      const safeTitle = item.title.replace(/'/g, "\\'");
+      return `
+        <div class="portfolio-item" onclick="openLightbox('${item.src}', '${safeTitle}')">
+          <img src="${item.src}" alt="${item.title}" loading="lazy" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">${item.label}</span>
+            <p class="portfolio-caption">${item.title}</p>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
 
-  // 7. KELUARGA (File: keluarga-1 s/d keluarga-10)
-  { src: "images/keluarga-1.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (1)" },
-  { src: "images/keluarga-2.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (2)" },
-  { src: "images/keluarga-3.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (3)" },
-  { src: "images/keluarga-4.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (4)" },
-  { src: "images/keluarga-5.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (5)" },
-  { src: "images/keluarga-6.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (6)" },
-  { src: "images/keluarga-7.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (7)" },
-  { src: "images/keluarga-8.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (8)" },
-  { src: "images/keluarga-9.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (9)" },
-  { src: "images/keluarga-10.jpg", category: "keluarga", label: "Keluarga", title: "Family Portrait (10)" },
+async function loadGalleryFromGitHub() {
+  try {
+    const res = await fetch("https://github.com");
+    const data = await res.json();
+    if (!data.tree) return;
 
-  // 8. GRUP (File: g-1 s/d g-8)
-  { src: "images/g-1.jpg", category: "grup", label: "Grup", title: "Group Studio Session (1)" },
-  { src: "images/g-2.jpg", category: "grup", label: "Grup", title: "Group Studio Session (2)" },
-  { src: "images/g-3.jpg", category: "grup", label: "Grup", title: "Group Studio Session (3)" },
-  { src: "images/g-4.jpg", category: "grup", label: "Grup", title: "Group Studio Session (4)" },
-  { src: "images/g-5.jpg", category: "grup", label: "Grup", title: "Group Studio Session (5)" },
-  { src: "images/g-6.jpg", category: "grup", label: "Grup", title: "Group Studio Session (6)" },
-  { src: "images/g-7.jpeg", category: "grup", label: "Grup", title: "Group Studio Session (7)" },
-  { src: "images/g-8.jpeg", category: "grup", label: "Grup", title: "Group Studio Session (8)" },
+    allGithubPhotos = data.tree
+      .filter((item) => item.type === "blob" && /\.(jpg|jpeg|png|webp)$/i.test(item.path))
+      .map((item) => {
+        const fileName = item.path.split("/").pop();
+        const info = detectCategory(fileName);
+        if (!info) return null;
 
-  // 9. MODEL (File: model-1 s/d model-10)
-  { src: "images/model-1.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (1)" },
-  { src: "images/model-2.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (2)" },
-  { src: "images/model-3.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (3)" },
-  { src: "images/model-4.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (4)" },
-  { src: "images/model-5.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (5)" },
-  { src: "images/model-6.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (6)" },
-  { src: "images/model-7.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (7)" },
-  { src: "images/model-8.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (8)" },
-  { src: "images/model-9.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (9)" },
-  { src: "images/model-10.jpeg", category: "model", label: "Model", title: "Model & Personal Shoot (10)" },
+        // Encode spasi pada nama folder (misal "New folder" -> "New%20folder")
+        const encodedPath = item.path.split("/").map(encodeURIComponent).join("/");
+        return {
+          src: encodedPath,
+          category: info.category,
+          label: info.label,
+          title: info.title
+        };
+      })
+      .filter(Boolean);
 
-  // 10. MATERNITY (File: maternity-1 s/d maternity-10)
-  { src: "images/maternity-1.jpeg", category: "maternity", label: "Maternity", title: "Maternity Studio (1)" },
-  { src: "images/maternity-2.jpeg", category: "maternity", label: "Maternity", title: "Maternity Studio (2)" },
-  { src: "images/maternity-3.jpeg", category: "maternity", label: "Maternity", title: "Maternity Studio (3)" },
-  { src: "images/maternity-4.jpeg", category: "maternity", label: "Maternity", title: "Maternity Studio (4)" },
-  { src: "images/maternity-5.jpeg", category: "maternity", label: "Maternity", title: "Maternity Studio (5)" },
-  { src: "images/maternity-6.jpeg", category: "maternity", label: "Maternity", title: "Maternity Studio (6)" },
-  { src: "images/maternity-7.jpg", category: "maternity", label: "Maternity", title: "Maternity Studio (7)" },
-  { src: "images/maternity-8.jpg", category: "maternity", label: "Maternity", title: "Maternity Studio (8)" },
-  { src: "images/maternity-9.jpg", category: "maternity", label: "Maternity", title: "Maternity Studio (9)" },
-  { src: "images/maternity-10.jpeg", category: "maternity", label: "Maternity", title: "Maternity Studio (10)" },
+    renderGallery("all");
+  } catch (err) {
+    console.error("Gagal memuat daftar foto GitHub:", err);
+  }
+}
 
-  // 11. ULANG TAHUN (File: ultah-1 s/d ultah-10)
-  { src: "images/ultah-1.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (1)" },
-  { src: "images/ultah-2.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (2)" },
-  { src: "images/ultah-3.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (3)" },
-  { src: "images/ultah-4.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (4)" },
-  { src: "images/ultah-5.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (5)" },
-  { src: "images/ultah-6.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (6)" },
-  { src: "images/ultah-7.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (7)" },
-  { src: "images/ultah-8.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (8)" },
-  { src: "images/ultah-9.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (9)" },
-  { src: "images/ultah-10.jpeg", category: "ultah", label: "Ulang Tahun", title: "Ulang Tahun Studio (10)" },
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderGallery(btn.dataset.filter);
+  });
+});
 
-  // 12. DOKUMENTASI (File: dokumentasi-1 s/d dokumentasi-6)
-  { src: "images/dokumentasi-1.jpg", category: "dokumentasi", label: "Dokumentasi", title: "Dokumentasi Acara (1)" },
-  { src: "images/dokumentasi-2.jpg", category: "dokumentasi", label: "Dokumentasi", title: "Dokumentasi Acara (2)" },
-  { src: "images/dokumentasi-3.jpg", category: "dokumentasi", label: "Dokumentasi", title: "Dokumentasi Acara (3)" },
-  { src: "images/dokumentasi-4.jpg", category: "dokumentasi", label: "Dokumentasi", title: "Dokumentasi Acara (4)" },
-  { src: "images/dokumentasi-5.jpg", category: "dokumentasi", label: "Dokumentasi", title: "Dokumentasi Acara (5)" },
-  { src: "images/dokumentasi-6.jpg", category: "dokumentasi", label: "Dokumentasi", title: "Dokumentasi Acara (6)" }
-];
+loadGalleryFromGitHub();
 
 const portfolioGridEl = document.getElementById("portfolioGrid");
 const filterButtons = document.querySelectorAll(".filter-pill");
