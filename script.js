@@ -687,13 +687,25 @@ const galleryPhotos = [
 const portfolioGridEl = document.getElementById("portfolioGrid");
 const filterButtons = document.querySelectorAll(".filter-pill");
 
-function tryFallbackImage(imgEl, basePath) {
-  const exts = [".jpg", ".jpeg", ".webp", ".png"];
-  let step = parseInt(imgEl.dataset.step || "0", 10);
+const galleryFolders = [
+  "images",
+  "New folder",
+  "New folder (2)",
+  "New folder (3)",
+  "New folder (4)",
+  "New folder (5)"
+];
+const galleryExts = [".jpg", ".jpeg", ".webp", ".png"];
 
-  if (step < exts.length) {
+function tryFallbackImage(imgEl, fileName) {
+  let step = parseInt(imgEl.dataset.step || "0", 10);
+  const totalCombos = galleryFolders.length * galleryExts.length;
+
+  if (step < totalCombos) {
+    const folderIdx = Math.floor(step / galleryExts.length);
+    const extIdx = step % galleryExts.length;
     imgEl.dataset.step = step + 1;
-    imgEl.src = basePath + exts[step];
+    imgEl.src = `${galleryFolders[folderIdx]}/${fileName}${galleryExts[extIdx]}`;
   }
 }
 
@@ -707,11 +719,12 @@ function renderGallery(filterCategory = "all") {
   portfolioGridEl.innerHTML = filtered
     .map((item) => {
       const safeTitle = item.title.replace(/'/g, "\\'");
-      const basePath = item.src.replace(/\.(jpg|jpeg|webp|png)$/i, "");
+      // Ambil nama file saja tanpa folder & tanpa ekstensi (misal: "prein-1")
+      const fileName = item.src.replace(/^images\//, "").replace(/\.(jpg|jpeg|webp|png)$/i, "");
 
       return `
         <div class="portfolio-item" onclick="openLightbox(this.querySelector('img').src, '${safeTitle}')">
-          <img src="${basePath}.jpg" alt="${item.title}" loading="lazy" data-step="1" onerror="tryFallbackImage(this, '${basePath}')" />
+          <img src="images/${fileName}.jpg" alt="${item.title}" loading="lazy" data-step="1" onerror="tryFallbackImage(this, '${fileName}')" />
           <div class="portfolio-overlay">
             <span class="portfolio-tag">${item.label}</span>
             <p class="portfolio-caption">${item.title}</p>
